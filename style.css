@@ -1,0 +1,298 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        radial-gradient(circle at top, #263b62, #101622 70%);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    width: min(1000px, 96vw);
+}
+
+/* TOP BAR */
+
+.topbar {
+    height: 70px;
+    background: #172235;
+    border: 2px solid #334461;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.35);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.match-info {
+    text-align: center;
+}
+
+#timer {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+#score {
+    font-size: 14px;
+    color: #ffd65a;
+    margin-top: 3px;
+}
+
+#restartBtn {
+    background: #3284f1;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#restartBtn:hover {
+    background: #56a0ff;
+}
+
+/* ARENA */
+
+.arena-container {
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.45);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #5baa55;
+}
+
+/* ELIXIR */
+
+.elixir {
+    position: absolute;
+    width: 190px;
+    background: rgba(10,15,25,.85);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.enemy-elixir {
+    top: 12px;
+    left: 12px;
+}
+
+.player-elixir {
+    bottom: 12px;
+    left: 12px;
+}
+
+.elixir span {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: #333b4a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#playerElixirBar,
+#enemyElixirBar {
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(90deg,#7d42ed,#d35cff);
+    transition: width .1s;
+}
+
+.elixir b {
+    display: block;
+    margin-top: 3px;
+    text-align: right;
+    color: #e18aff;
+}
+
+/* MESSAGE */
+
+#gameMessage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 900;
+    text-shadow: 0 5px 15px black;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+/* CARDS */
+
+.bottom-panel {
+    margin-top: 12px;
+    padding: 14px;
+    background: #172235;
+    border: 2px solid #334461;
+    border-radius: 15px;
+}
+
+.instruction {
+    text-align: center;
+    color: #aebbd0;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+}
+
+.card {
+    position: relative;
+    min-height: 125px;
+    background: linear-gradient(#283852,#1c273a);
+    border: 2px solid #465875;
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    transition: .15s;
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #7fb4ff;
+}
+
+.card.selected {
+    transform: translateY(-8px);
+    border-color: #ffd84d;
+    box-shadow: 0 0 15px rgba(255,216,77,.45);
+}
+
+.card.disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.card .emoji {
+    font-size: 34px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.card .name {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+.card .cost {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 25px;
+    height: 25px;
+    background: #8749e8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.card .stats {
+    text-align: center;
+    color: #aebbd0;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+    body {
+        align-items: flex-start;
+        padding-top: 10px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    #restartBtn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    #cards {
+        grid-template-columns: repeat(4,1fr);
+    }
+
+    .card {
+        min-height: 100px;
+    }
+
+    .card .emoji {
+        font-size: 27px;
+    }
+
+}
+
+@media(max-width:500px) {
+
+    .topbar {
+        height: 60px;
+        padding: 8px;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+
+    #timer {
+        font-size: 17px;
+    }
+
+    #score {
+        font-size: 11px;
+    }
+
+    .elixir {
+        width: 130px;
+    }
+
+    .instruction {
+        font-size: 11px;
+    }
+
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Rivals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="game">
+
+    <header class="topbar">
+        <div class="logo">⚔️ ARENA RIVALS</div>
+
+        <div class="match-info">
+            <div id="timer">03:00</div>
+            <div id="score">👑 0 - 0 👑</div>
+        </div>
+
+        <button id="restartBtn">RESTART</button>
+    </header>
+
+    <div class="arena-container">
+
+        <canvas id="gameCanvas" width="900" height="600"></canvas>
+
+        <div class="elixir enemy-elixir">
+            <span>Enemy Elixir</span>
+            <div class="bar">
+                <div id="enemyElixirBar"></div>
+            </div>
+            <b id="enemyElixirText">5</b>
+        </div>
+
+        <div class="elixir player-elixir">
+            <span>Your Elixir</span>
+            <div class="bar">
+                <div id="playerElixirBar"></div>
+            </div>
+            <b id="playerElixirText">5</b>
+        </div>
+
+        <div id="gameMessage"></div>
+
+    </div>
+
+    <div class="bottom-panel">
+
+        <div class="instruction">
+            Select a card and click on your side of the arena to deploy it.
+        </div>
+
+        <div id="cards"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
